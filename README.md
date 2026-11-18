@@ -6,6 +6,8 @@ AI support-ticket triage with human-in-the-loop review.
 
 A portfolio project about designing for human-in-the-loop AI. Paste in a customer email and the AI suggests a category, an urgency level and a draft reply. A support agent reviews every suggestion, overrides what's wrong and approves the reply. Nothing goes out without a person signing off, unless a team rule allows it.
 
+![The TriageDesk inbox in dark mode: the queue, an open email with the AI's evidence underlined, and the Triage column with the suggested category and urgency, their confidence and evidence.](docs/images/triagedesk-inbox.jpg)
+
 ## The interface
 
 On desktop, the inbox is three columns: **Queue**, **Email** and **Triage**. On tablets, the email and its triage sit side by side; on phones, they stack in one column. On both, the queue opens from the inbox button in the header.
