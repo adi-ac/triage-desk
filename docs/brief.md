@@ -528,6 +528,13 @@ What it can't claim is real-world use, so it gets tested with support agents and
   - A normal triage and "Triage anyway" still crossfade. The normal triage's per-frame values matched the previous build to within 0.01.
   - Reduced motion, and 375×667, swap at once.
 
+**Next.js 16.5.2** (upgraded 2026-12-21)
+- From 16.4.3 to 16.5.2, the patched release from the December 15, 2026 security release, with `eslint-config-next` to match. React and React DOM stay at 19.3.0, which 16.5.2 accepts. No app code changed.
+- Read before upgrading: the version 16 guide in `node_modules/next/dist/docs/`, and the 16.4.3 and 16.5.2 docs compared for `cacheComponents`, `partialPrefetching`, the metadata image files, route handlers, `usePathname` and `pushState`. Nothing this app uses was deprecated or removed; the one flag 16.5 removes (`experimental.lockDistDir`) isn't set here.
+- **Checked:** the build, types, lint and tests pass. All 44 built pages have the same text and head tags as the 16.4.3 build, icons and share image included. The build table now lists every fixture ticket as Static, where 16.4.3 labelled 38 of them Partial Prerender; the pages themselves didn't change. In the browser: `/`, switching tickets with Back and Forward (no requests), the queue panel at 375, New ticket with `TRIAGE_FAKE=1` (a normal answer and a "not a request" one) and the theme switch.
+- `next dev` now also keeps an upgrade-reminders block in `AGENTS.md`, telling coding agents to follow the reminders Next.js prints. Kept, so security releases get reported; `experimental.agentUpgrade: false` would remove both.
+- `next dev` logs "Could not validate `instant`" for `/`, because the page only redirects. 16.4.3 logged the same; the redirect works.
+
 ## Chain of must-be-trues
 
 1. **← testing now.** A design lead opens the link and, within 60 seconds and with no instructions, sees the model be unsure and the interface stop it: Approve blocked, the reason beside it, the runner-up offered.
