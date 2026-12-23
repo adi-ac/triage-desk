@@ -685,6 +685,21 @@ function LiveProblem({
 }
 
 /**
+ * Skullet's Skeleton, always drawn from what it's given: the sample while
+ * loading, then the answer. Passed as `data`, not as plain children: with
+ * children, Skullet prefers the shape it remembers from the last answer at
+ * this path (localStorage), and it can save that one while the pane is being
+ * hidden and is as wide as the email column, so its bones ran past the card.
+ */
+function SampleSkeleton({ loading, label, children }: { loading: boolean; label?: string; children: ReactNode }) {
+  return (
+    <Skeleton loading={loading} label={label} data={children}>
+      {(shown) => shown}
+    </Skeleton>
+  );
+}
+
+/**
  * The Triage pane of a ticket added with the New ticket form: a skeleton
  * while the AI works (Skullet, measured from a typical suggestion rendered
  * through the real components, here and in the footer), WorkingStatus at
@@ -795,10 +810,10 @@ function LiveTriagePane({
     setFooterLeaving(!waiting && footer === null);
   }
   const footerSlot = footer ? (
-    <Skeleton loading={waiting}>{footer}</Skeleton>
+    <SampleSkeleton loading={waiting}>{footer}</SampleSkeleton>
   ) : footerLeaving ? (
     <div className={styles.leaving} onAnimationEnd={() => setFooterLeaving(false)}>
-      <Skeleton loading>
+      <SampleSkeleton loading>
         <TriageFooter
           ticketId="skeleton"
           suggestion={skeletonSuggestion}
@@ -806,7 +821,7 @@ function LiveTriagePane({
           update={() => {}}
           ids={skeletonTargets}
         />
-      </Skeleton>
+      </SampleSkeleton>
     </div>
   ) : undefined;
 
@@ -819,9 +834,9 @@ function LiveTriagePane({
           status={<WorkingStatus key={ticketId} steps={TRIAGE_STEPS} active={waiting} />}
           footer={footerSlot}
         >
-          <Skeleton loading={waiting} label="Triaging this ticket">
+          <SampleSkeleton loading={waiting} label="Triaging this ticket">
             {body}
-          </Skeleton>
+          </SampleSkeleton>
         </Pane>
       </SkulletProvider>
     </div>
