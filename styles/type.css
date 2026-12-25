@@ -8,8 +8,9 @@
  * already lists a metric-matched fallback, so text keeps its size and line
  * breaks while the web font loads.
  *
- * Five sizes: 20, 16, 14, 13, 12. Body is 14. Nothing goes below 12, and 12
- * is only for uppercase overlines and small mono.
+ * Five sizes: 20, 16, 14, 13, 12. Body is 14. 12 is only for uppercase
+ * overlines, small mono and Tag's label. Nothing goes below 12, except
+ * overlines on desktop, which are 11 (the media query below).
  *
  * Line heights are unitless, so they follow the size. Headings are tight,
  * reading text is loose, UI text sits between.
@@ -67,7 +68,8 @@
   --text-small-size: 13px;
   --text-small-leading: 1.45;
 
-  /* Uppercase labels above a group ("Suggested", "Evidence") */
+  /* Uppercase labels above a group ("Suggested", "Evidence"); 11px on
+     desktop (below) */
   --text-overline-size: 12px;
   --text-overline-leading: 1.4;
   --text-overline-weight: 500;
@@ -94,13 +96,16 @@
 /* Desktop (1200px and up): the email body is 15px with 1.65 leading and a
    528px measure, about 78 characters a line, so the inbox's email column
    (measure + 40px of pane padding) is 568px, between equal 320px queue and
-   triage columns. 15px is the one size outside the scale above, and only
-   the email body uses it. In px, because the desktop columns are fixed px. */
+   triage columns. In px, because the desktop columns are fixed px.
+   Overlines are 11px; their leading and tracking are relative, so they
+   scale with it. These are the two sizes outside the scale above: only the
+   email body uses 15px, and only overlines use 11px. */
 @media (min-width: 1200px) {
   :root {
     --text-reading-measure: 528px;
     --text-email-size: 15px;
     --text-email-leading: 1.65;
+    --text-overline-size: 11px;
   }
 }
 

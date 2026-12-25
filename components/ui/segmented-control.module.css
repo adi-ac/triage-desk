@@ -44,6 +44,15 @@
   padding: 0;
 }
 
+/* Desktop: 14px icons (16px below, from the Icon's size) in the same 28px
+   options, so there's more room around them. */
+@media (min-width: 1200px) {
+  .segment[data-icon] > svg {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+}
+
 /* Touch (phones and tablets alike): icon options (ThemeToggle) get an
    invisible touch target 44px tall, without changing their size. Sideways
    it leaves the 2px gaps between options to neither (browsers round

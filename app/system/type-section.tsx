@@ -78,7 +78,7 @@ const roles: Role[] = [
     className: "text-overline",
     family: "body",
     spec: "12 / 1.4 · 500 · +0.05em · uppercase",
-    use: "Labels above a group",
+    use: "Group labels; 11 from 1200px",
     sample: "Suggested category",
   },
   {
